@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <title>PRODUKOCOK</title>
+
+    <style>
+      /* Sedikit custom CSS untuk menyembunyikan scrollbar tapi tetap bisa di-scroll */
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Efek Wave Merah menggunakan Clip Path (Opsional, tapi teknik border-radius lebih kompatibel) */
+      .red-wave {
+        border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+        transform: scaleX(1.5);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <header class="fixed w-full top-0 z-50 bg-white shadow-md transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <div class="flex items-center gap-4">
+            <img src="https://www.nabatisnack.co.id/assets/icons/ic-nabati.png" class="h-10 w-auto" alt="Logo Nabati" />
+          </div>
+
+          <nav class="hidden md:flex space-x-8">
+            <a href="UCOKNABATI.html" class="text-gray-600 hover:text-red-600 font-semibold transition">Beranda</a>
+            <a href="#" class="text-red-600 font-bold border-b-2 border-red-600">Produk</a>
+            <a href="UCOKNABATI.html" class="text-gray-600 hover:text-red-600 font-semibold transition">Tentang Kami</a>
+            <a href="UCOKNABATI.html" class="text-gray-600 hover:text-red-600 font-semibold transition">Hubungi Kami</a>
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <select class="bg-gray-100 border-none text-sm rounded-lg px-3 py-2 focus:ring-red-500 cursor-pointer">
+              <option value="id">ID</option>
+              <option value="en">EN</option>
+            </select>
+
+            <button id="hamburger-btn" class="md:hidden p-2 rounded-md text-gray-600 hover:text-red-600 focus:outline-none">
+              <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+        <div class="px-4 pt-2 pb-6 space-y-2">
+          <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-red-50">Beranda</a>
+          <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-red-600 bg-red-50">Produk</a>
+          <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-red-50">Tentang Kami</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="h-24"></div>
+
+    <nav class="py-6 overflow-x-auto hide-scrollbar bg-white shadow-sm mb-10">
+      <div class="max-w-7xl mx-auto px-4 flex gap-3 whitespace-nowrap md:justify-center">
+        <a href="produk.html" class="px-6 py-2 rounded-full text-sm font-bold text-red-600 border border-red-200 bg-white hover:bg-red-50 transition">Semua Brand</a>
+        <a href="wafer.html" class="px-6 py-2 rounded-full text-sm font-bold text-red-600 border border-red-200 bg-white hover:bg-red-50 transition">Wafer</a>
+        <a href="nextar.html" class="px-6 py-2 rounded-full text-sm font-bold text-red-600 border border-red-200 bg-white hover:bg-red-50 transition">Nextar</a>
+        <a href="sip.html" class="px-6 py-2 rounded-full text-sm font-bold text-red-600 border border-red-200 bg-white hover:bg-red-50 transition">Siip</a>
+        <a href="ahh.html" class="px-6 py-2 rounded-full text-sm font-bold bg-red-600 text-white shadow-md transform hover:scale-105 transition">Ahh</a>
+        <a href="amo.html" class="px-6 py-2 rounded-full text-sm font-bold text-red-600 border border-red-200 bg-white hover:bg-red-50 transition">Amo</a>
+        <a href="mie.html" class="px-6 py-2 rounded-full text-sm font-bold text-red-600 border border-red-200 bg-white hover:bg-red-50 transition">Richeese Mie</a>
+      </div>
+    </nav>
+
+    <!-- ahhhhh -->
+    <section class="px-4 pb-16 product-group">
+      <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 relative group">
+        <div class="flex flex-col md:flex-row items-center justify-between p-8 md:p-8 pb-0 md:pb-0 z-10 relative">
+          <div class="w-full md:w-1/2 text-center md:text-left mb-8 md:mb-0 z-20">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">Ahh</h1>
+            <p class="text-gray-600 text-lg leading-relaxed mb-6">
+              Dari cokelat yang kaya hingga keju yang gurih dengan bentuk stick, Ahh hadir dalam berbagai varian rasa favoritmu! Pilih yang paling kamu suka dan nikmati setiap gigitannya.
+            </p>
+          </div>
+
+          <div class="w-full md:w-1/2 flex justify-center items-end relative h-[300px] md:h-[400px]">
+            <img
+              class="main-product-img"
+              src="https://www.nabatisnack.co.id/assets/icons/product/ahh/ic-ahh.png"
+              alt="Produk Utama Nextar"
+              class="w-64 md:w-70 object-contain transition-all duration-500 transform hover:scale-105 drop-shadow-2xl z-20 relative bottom-[-20px]"
+            />
+          </div>
+        </div>
+
+        <div class="relative bg-transparent mt-[-50px] pt-[80px] pb-10 overflow-hidden">
+          <div class="absolute top-0 left-[-50%] w-[200%] h-[1000px] bg-red-600 red-wave z-0 shadow-inner"></div>
+
+          <div class="relative z-10 max-w-3xl mx-auto px-4">
+            <div class="flex items-center justify-center gap-4">
+              <button class="left-arrow bg-white/90 text-red-600 p-3 rounded-full shadow-lg hover:bg-white hover:scale-110 transition z-20 hidden md:block">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+              </button>
+
+              <div class="carousel-track flex overflow-x-auto gap-4 py-4 px-2 hide-scrollbar scroll-smooth snap-x snap-mandatory w-full md:w-auto">
+                <div
+                  class="carousel-item snap-center shrink-0 w-32 h-32 md:w-40 md:h-40 rounded-2xl border-2 border-transparent p-2 cursor-pointer transition-all duration-300 hover:bg-white/40 hover:-translate-y-2"
+                  data-image="https://www.nabatisnack.co.id/assets/icons/product/ahh/ic-ahh.png"
+                >
+                  <img src="https://www.nabatisnack.co.id/assets/icons/product/ahh/ic-ahh.png" class="w-full h-full object-contain drop-shadow-md" alt="Varian 1 Nextar" />
+                </div>
+
+                <div
+                  class="carousel-item snap-center shrink-0 w-32 h-32 md:w-40 md:h-40 bg-white/10 rounded-2xl border-2 border-transparent p-2 cursor-pointer transition-all duration-300 hover:bg-white/30 hover:-translate-y-2"
+                  data-image="https://www.nabatisnack.co.id/assets/icons/product/ahh/ic-ahh-1.png"
+                >
+                  <img src="https://www.nabatisnack.co.id/assets/icons/product/ahh/ic-ahh-1.png" class="w-full h-full object-contain drop-shadow-md" alt="Varian 2 Nextar" />
+                </div>
+
+                <div
+                  class="carousel-item snap-center shrink-0 w-32 h-32 md:w-40 md:h-40 bg-white/10 rounded-2xl border-2 border-transparent p-2 cursor-pointer transition-all duration-300 hover:bg-white/30 hover:-translate-y-2"
+                  data-image="https://www.nabatisnack.co.id/assets/icons/product/ahh/ic-ahh.png"
+                >
+                  <img src="https://www.nabatisnack.co.id/assets/icons/product/ahh/ic-ahh.png" class="w-full h-full object-contain drop-shadow-md" alt="Varian 3 Nextar" />
+                </div>
+
+                <div
+                  class="carousel-item snap-center shrink-0 w-32 h-32 md:w-40 md:h-40 bg-white/10 rounded-2xl border-2 border-transparent p-2 cursor-pointer transition-all duration-300 hover:bg-white/30 hover:-translate-y-2"
+                  data-image="https://www.nabatisnack.co.id/assets/icons/product/ahh/ic-ahh-1.png"
+                >
+                  <img src="https://www.nabatisnack.co.id/assets/icons/product/ahh/ic-ahh-1.png" class="w-full h-full object-contain drop-shadow-md" alt="Varian 4 Nextar" />
+                </div>
+              </div>
+
+              <button class="right-arrow bg-white/90 text-red-600 p-3 rounded-full shadow-lg hover:bg-white hover:scale-110 transition z-20 hidden md:block">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-white border-t border-gray-200 pt-16 pb-8">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-10">
+        <div class="md:w-1/4">
+          <img src="https://www.nabatisnack.co.id/assets/icons/ic-nabati.png" class="h-12 w-auto mb-4" alt="Logo Nabati" />
+          <p class="text-gray-500 text-sm">Menghadirkan keceriaan di setiap gigitan dengan produk berkualitas tinggi.</p>
+        </div>
+
+        <div class="flex gap-12 md:gap-24">
+          <div>
+            <h4 class="font-bold text-gray-900 mb-4">BRAND KAMI</h4>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li><a href="#" class="hover:text-red-600 transition">Wafer & Biscuit</a></li>
+              <li><a href="#" class="hover:text-red-600 transition">Nextar</a></li>
+              <li><a href="#" class="hover:text-red-600 transition">Siip</a></li>
+              <li><a href="#" class="hover:text-red-600 transition">Richeese Factory</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-gray-900 mb-4">PERUSAHAAN</h4>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li><a href="#" class="hover:text-red-600 transition">Tentang Kami</a></li>
+              <li><a href="#" class="hover:text-red-600 transition">Karir</a></li>
+              <li><a href="#" class="hover:text-red-600 transition">Berita</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-gray-100 text-center text-sm text-gray-400">
+        <p>&copy; 2025 Nabati Group. Hak Cipta Dilindungi.</p>
+      </div>
+    </footer>
+
+    <script>
+      // 1. Mobile Menu Logic
+      const hamburgerBtn = document.getElementById("hamburger-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      hamburgerBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // 2. Infinite Carousel Logic (circular shift)
+      document.addEventListener("DOMContentLoaded", () => {
+        const productGroups = document.querySelectorAll(".product-group");
+        const intervalTime = 2000; // tiap 2 detik
+
+        productGroups.forEach((group) => {
+          const track = group.querySelector(".carousel-track");
+          const mainImage = group.querySelector(".main-product-img");
+
+          // Update gambar utama sesuai item pertama
+          const updateMainImage = () => {
+            const firstItem = track.querySelector(".carousel-item:first-child");
+            if (firstItem) {
+              mainImage.src = firstItem.getAttribute("data-image");
+            }
+          };
+
+          // Fungsi shift carousel (circular)
+          const shiftCarousel = () => {
+            const firstItem = track.querySelector(".carousel-item:first-child");
+            if (firstItem) {
+              track.appendChild(firstItem); // pindahkan item pertama ke akhir
+              updateMainImage(); // update gambar utama
+            }
+          };
+
+          // Mulai autoplay
+          let autoplay = setInterval(shiftCarousel, intervalTime);
+
+          // Hentikan autoplay saat hover
+          track.addEventListener("mouseenter", () => clearInterval(autoplay));
+          track.addEventListener("mouseleave", () => {
+            autoplay = setInterval(shiftCarousel, intervalTime);
+          });
+
+          // Update gambar awal
+          updateMainImage();
+
+          // Klik item untuk ganti gambar utama
+          const items = group.querySelectorAll(".carousel-item");
+          items.forEach((item) => {
+            item.addEventListener("click", () => {
+              mainImage.src = item.getAttribute("data-image");
+            });
+          });
+        });
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const productGroups = document.querySelectorAll(".product-group");
+
+        productGroups.forEach((group) => {
+          const track = group.querySelector(".carousel-track");
+          const carouselItems = group.querySelectorAll(".carousel-item");
+          const totalItems = carouselItems.length;
+          let startIndex = 0;
+          const scrollPerItem = carouselItems[0].offsetWidth + 16; // width + gap
+          const intervalTime = 2000;
+
+          // Set scroll-smooth via CSS
+          track.style.scrollBehavior = "smooth";
+
+          // Fungsi scroll ke kanan dengan looping
+          const smoothScroll = () => {
+            startIndex = (startIndex + 1) % totalItems;
+
+            // Scroll ke posisi startIndex
+            const target = scrollPerItem * startIndex;
+            track.scrollTo({ left: target });
+
+            // Jika mendekati akhir, reset scroll ke awal tanpa delay (looping)
+            if (startIndex === 0) {
+              setTimeout(() => {
+                track.scrollTo({ left: 0, behavior: "auto" });
+              }, 500); // delay sedikit supaya smooth
+            }
+          };
+
+          // Autoplay
+          let autoplay = setInterval(smoothScroll, intervalTime);
+
+          // Hentikan autoplay saat mouse hover
+          track.addEventListener("mouseenter", () => clearInterval(autoplay));
+          track.addEventListener("mouseleave", () => {
+            autoplay = setInterval(smoothScroll, intervalTime);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

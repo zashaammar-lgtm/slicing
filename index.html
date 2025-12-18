@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UCOK NABATI - Swiper Final Fix</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <style>
+      /* --- STYLE KHUSUS --- */
+      body {
+        font-family: sans-serif;
+      }
+
+      /* Background Hero Persis Asli */
+      .bg-hero {
+        background-image: url("img-bg/soft-vintage-gradient-blur-background-with-pastel-colored-well-use-as-studio-room-product-presentation-banner.jpg");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center bottom;
+      }
+
+      /* Card Style Persis Asli */
+      .card-produk {
+        width: 100%;
+        height: 260px;
+        background: white;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+      .card-produk:hover {
+        transform: translateY(-5px);
+      }
+
+      /* Chat Mockup Positioning Fix */
+      .chat-container {
+        position: relative;
+        height: 350px;
+        width: 100%;
+        max-width: 550px;
+        margin: 0 auto;
+      }
+
+      /* Swiper Custom Styling */
+      .swiper-button-prev,
+      .swiper-button-next {
+        color: #dc2626;
+        background-color: white;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.3s;
+      }
+      /* Mengganti icon default Swiper dengan SVG custom (agar tebal) */
+      .swiper-button-prev::after {
+        content: "";
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='3' stroke='%23dc2626'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M15 19l-7-7 7-7' /%3E%3C/svg%3E");
+        width: 24px;
+        height: 24px;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 100%;
+      }
+      .swiper-button-next::after {
+        content: "";
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='3' stroke='%23dc2626'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M9 5l7 7-7 7' /%3E%3C/svg%3E");
+        width: 24px;
+        height: 24px;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 100%;
+      }
+
+      /* Sembunyikan tombol di mobile */
+      @media (max-width: 767px) {
+        .swiper-button-prev,
+        .swiper-button-next {
+          display: none;
+        }
+      }
+
+      /* FIX PERFORMA MOBILE/HARDWARE ACCELERATION */
+      .swiper-wrapper {
+        will-change: transform;
+        transform: translateZ(0);
+      }
+    </style>
+  </head>
+  <body>
+    <header
+      class="fixed w-full top-0 z-50 bg-white shadow-md transition-all duration-300"
+    >
+      <div
+        class="flex justify-between items-center px-4 py-3 max-w-[1400px] mx-auto"
+      >
+        <div class="flex items-center">
+          <img
+            src="https://www.nabatisnack.co.id/assets/icons/ic-nabati.png"
+            width="50px"
+            alt="Logo Nabati"
+          />
+          <button
+            id="hamburger-btn"
+            class="md:hidden ml-3 p-2 rounded focus:outline-none text-gray-800"
+          >
+            <svg
+              class="w-8 h-8"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16m-7 6h7"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        <nav class="hidden md:block">
+          <ul class="flex text-[18px] font-bold text-gray-600">
+            <li>
+              <a
+                class="px-6 py-3 text-red-600 border-b-4 border-red-600 transition-colors"
+                href="#beranda"
+                >Beranda</a
+              >
+            </li>
+            <li>
+              <a
+                class="px-6 py-3 hover:text-red-600 transition-colors"
+                href="#produk"
+                >Produk</a
+              >
+            </li>
+            <li>
+              <a
+                class="px-6 py-3 hover:text-red-600 transition-colors"
+                href="#tentang"
+                >Tentang kami</a
+              >
+            </li>
+            <li>
+              <a
+                class="px-6 py-3 hover:text-red-600 transition-colors"
+                href="#tanya"
+                >Hubungi kami</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="hidden md:block relative">
+          <select
+            class="appearance-none border border-gray-300 rounded-xl pr-8 pl-3 py-1 text-md font-semibold focus:outline-none focus:ring-1 focus:ring-red-500 bg-white text-gray-600 cursor-pointer"
+          >
+            <option value="id">Indonesian</option>
+            <option value="en">English</option>
+          </select>
+          <div
+            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700"
+          >
+            <svg
+              class="fill-current h-4 w-4"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-white border-t absolute w-full left-0 shadow-lg"
+      >
+        <ul class="flex flex-col py-4 text-center font-bold text-gray-600">
+          <li>
+            <a
+              class="block py-3 text-red-600 border-l-4 border-red-600 bg-gray-50"
+              href="#beranda"
+              >Beranda</a
+            >
+          </li>
+          <li>
+            <a class="block py-3 hover:text-red-600" href="#produk">Produk</a>
+          </li>
+          <li>
+            <a class="block py-3 hover:text-red-600" href="#tentang"
+              >Tentang kami</a
+            >
+          </li>
+          <li>
+            <a class="block py-3 hover:text-red-600" href="#tanya"
+              >Hubungi kami</a
+            >
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <section
+      id="beranda"
+      class="bg-hero h-[85vh] md:h-screen flex flex-col justify-center items-center text-center relative px-4 pt-16"
+    >
+      <img
+        class="w-full max-w-[300px] md:max-w-[450px] object-contain mb-8"
+        src="https://www.nabatisnack.co.id/assets/icons/ic-product-group.png"
+        alt="Produk Nabati Group"
+      />
+      <div class="flex flex-col items-center">
+        <h1 class="text-xl md:text-2xl text-gray-500 font-medium mb-8">
+          Cek Semua Produk Nabati
+        </h1>
+        <a
+          class="text-md text-white bg-red-600 px-8 py-3 rounded-full hover:bg-red-700 transition duration-300 uppercase font-bold tracking-wide shadow-lg"
+          href="#produk"
+        >
+          Selengkapnya
+        </a>
+      </div>
+    </section>
+
+    <section
+      id="produk"
+      class="bg-red-600 py-16 md:py-24 relative overflow-hidden"
+    >
+      <div class="text-center px-4 mb-10">
+        <h2 class="text-3xl md:text-4xl text-white font-bold mb-4">
+          Brand Kami
+        </h2>
+        <p
+          class="text-base md:text-xl tracking-wide text-white font-light max-w-3xl mx-auto"
+        >
+          Semua camilan favoritmu ada di Nabati! <br class="hidden md:block" />
+          Nikmati semua produk kami mulai dari Nabati Wafer, Nextar, Siip, Ahh,
+          Amo, Richeese, dan Richoco
+        </p>
+      </div>
+
+      <div class="max-w-[1200px] mx-auto relative group">
+        <div id="product-swiper" class="swiper px-4 py-4">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="card-produk">
+                <img
+                  class="max-w-[80%] max-h-[80%] object-contain"
+                  src="https://www.nabatisnack.co.id/assets/icons/product/wafer/ic-wafer.png"
+                  alt="Wafer"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="card-produk">
+                <img
+                  class="max-w-[80%] max-h-[80%] object-contain"
+                  src="https://www.nabatisnack.co.id/assets/icons/product/siip/ic-siip.png"
+                  alt="Siip"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="card-produk">
+                <img
+                  class="max-w-[80%] max-h-[80%] object-contain"
+                  src="https://www.nabatisnack.co.id/assets/icons/product/richeese/ic-mie.png"
+                  alt="Richeese Mie"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="card-produk">
+                <img
+                  class="max-w-[80%] max-h-[80%] object-contain"
+                  src="https://www.nabatisnack.co.id/assets/icons/product/nextar/ic-nextar.png"
+                  alt="Nextar"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="card-produk">
+                <img
+                  class="max-w-[80%] max-h-[80%] object-contain"
+                  src="https://www.nabatisnack.co.id/assets/icons/product/amo/ic-amo.png"
+                  alt="Amo"
+                />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="card-produk">
+                <img
+                  class="max-w-[80%] max-h-[80%] object-contain"
+                  src="https://www.nabatisnack.co.id/assets/icons/product/ahh/ic-ahh.png"
+                  alt="Ahh"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+
+        <div class="flex justify-center gap-4 mt-6 md:hidden">
+          <button
+            id="btn-prev-mobile"
+            class="bg-white text-red-600 p-3 rounded-full shadow-lg"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"
+              ></path>
+            </svg>
+          </button>
+          <button
+            id="btn-next-mobile"
+            class="bg-white text-red-600 p-3 rounded-full shadow-lg"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex justify-center items-center mt-8">
+          <a
+            class="text-sm font-bold text-white border border-white rounded-full px-6 py-2 hover:text-red-600 hover:bg-white transition-all duration-300"
+            href="produk.html"
+            >LIHAT SEMUA</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang" class="py-16 md:py-24 px-4">
+      <div
+        class="flex flex-col lg:flex-row gap-8 lg:gap-16 items-center max-w-[1100px] mx-auto"
+      >
+        <div class="lg:w-1/2">
+          <img
+            class="w-full rounded-lg shadow-xl hover:scale-105 transition duration-500"
+            src="https://www.nabatisnack.co.id/assets/icons/ic-wu-tower.jpg"
+            alt="Gedung Nabati"
+          />
+        </div>
+        <div class="lg:w-1/2 text-center lg:text-left">
+          <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+            Nabati Group
+          </h2>
+          <p
+            class="text-gray-600 text-lg md:text-xl leading-relaxed tracking-wide"
+          >
+            Nabati Group merupakan kelompok usaha dari hulu ke hilir dengan 10
+            unit bisnis yang bergerak di bidang Fast Moving Consumer Goods
+            (FMCG), Quick Service Restaurant, e-commerce, logistik, hiburan
+            digital, hingga properti. Bermula dari Kota Bandung, Jawa Barat,
+            Nabati Group membangun kuat karakternya sebagai perusahaan lokal
+            yang berhasil mendunia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tanya" class="bg-red-50 py-16 px-4 md:px-10">
+      <div
+        class="max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-20"
+      >
+        <div class="lg:w-1/2 text-center lg:text-left">
+          <h2 class="text-4xl md:text-5xl font-bold pb-6 text-gray-900">
+            Pertanyaan & Saran
+          </h2>
+          <p
+            class="text-gray-600 text-xl md:text-2xl tracking-wide leading-relaxed mb-8"
+          >
+            Punya pertanyaan atau saran terhadap <br class="hidden sm:inline" />
+            produk-produk nabati? Jangan ragu hubungi
+            <br class="hidden sm:inline" />
+            kami hari ini dan temukan apa yang bisa
+            <br class="hidden sm:inline" />
+            kami lakukan untuk Anda.
+          </p>
+          <a
+            class="text-lg bg-red-600 text-white px-8 py-4 rounded-full hover:bg-red-700 transition duration-300 font-bold shadow-lg"
+            href="#"
+            >Hubungi kami</a
+          >
+        </div>
+        <div class="lg:w-1/2 w-full">
+          <div class="chat-container">
+            <div
+              class="absolute inset-0 bg-red-600 rounded-full w-[300px] h-[200px] md:w-[550px] md:h-[250px] mx-auto top-1/2 -translate-y-1/2"
+            ></div>
+            <img
+              class="absolute left-[5%] md:left-[10%] top-[10%] w-20 h-20 md:w-24 md:h-24 rounded-full bg-red-100 shadow-xl z-20"
+              src="https://www.nabatisnack.co.id/assets/icons/ic-user-1.jpg"
+              alt="User 1"
+            />
+            <img
+              class="absolute right-[5%] md:right-[15%] bottom-[10%] w-16 h-16 md:w-20 md:h-20 rounded-full bg-red-100 border-white shadow-xl z-20"
+              src="https://www.nabatisnack.co.id/assets/icons/ic-user-2.jpg"
+              alt="User 2"
+            />
+            <div
+              class="absolute z-30 top-[40%] left-[-10px] md:left-[-20px] bg-white p-4 rounded-xl shadow-2xl border-t-4 border-red-600 w-[220px] md:w-[260px]"
+            >
+              <div class="flex items-center gap-3 mb-2">
+                <div
+                  class="bg-gray-100 rounded-full p-2 w-10 h-10 flex items-center justify-center"
+                >
+                  <img
+                    src="https://www.nabatisnack.co.id/assets/icons/ic-user.png"
+                    class="w-full"
+                    alt="icon"
+                  />
+                </div>
+                <h3 class="font-bold text-lg">UCOK</h3>
+              </div>
+              <p class="text-gray-500 text-sm">
+                Halo,aku mau makan batagor....
+              </p>
+            </div>
+            <div
+              class="absolute z-30 top-[15%] right-[-10px] md:right-[-20px] bg-white p-4 rounded-xl shadow-2xl border-t-4 border-red-600 w-[220px] md:w-[260px]"
+            >
+              <div class="flex items-center gap-3 mb-2">
+                <div
+                  class="bg-gray-100 rounded-full p-2 w-10 h-10 flex items-center justify-center"
+                >
+                  <img
+                    src="https://www.nabatisnack.co.id/assets/icons/ic-user.png"
+                    class="w-full"
+                    alt="icon"
+                  />
+                </div>
+                <h3 class="font-bold text-lg">BANTUL</h3>
+              </div>
+              <p class="text-gray-500 text-sm">
+                Halo, Saya dengan Ardi. Silakan ajukan pertanyaan kamu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-gray-50 pt-16 pb-8 px-4 md:px-12 border-t">
+      <div
+        class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-start gap-10"
+      >
+        <div class="md:w-1/4">
+          <img
+            width="120px"
+            src="https://www.nabatisnack.co.id/assets/icons/ic-nabati.png"
+            alt="Logo Nabati"
+          />
+        </div>
+        <div class="md:w-3/4 flex flex-col md:flex-row gap-10 md:gap-32 w-full">
+          <div class="flex-1">
+            <h4 class="text-xl font-bold mb-6 text-gray-800">BRAND KAMI</h4>
+            <div class="flex gap-12">
+              <ul class="space-y-3 text-gray-600 font-medium">
+                <li>
+                  <a href="#" class="hover:text-red-600 transition">Wafer</a>
+                </li>
+                <li>
+                  <a href="#" class="hover:text-red-600 transition">Nextar</a>
+                </li>
+                <li>
+                  <a href="#" class="hover:text-red-600 transition">Siip</a>
+                </li>
+              </ul>
+              <ul class="space-y-3 text-gray-600 font-medium">
+                <li>
+                  <a href="#" class="hover:text-red-600 transition">Ahh</a>
+                </li>
+                <li>
+                  <a href="#" class="hover:text-red-600 transition">Amo</a>
+                </li>
+                <li>
+                  <a href="#" class="hover:text-red-600 transition"
+                    >Richeese Mie Instan</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-bold mb-6 text-gray-800">PERUSAHAAN</h4>
+            <ul class="space-y-3 text-gray-600 font-medium">
+              <li>
+                <a href="#tentang" class="hover:text-red-600 transition"
+                  >Tentang kami</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="bg-red-600 text-white text-center py-4 text-sm font-medium">
+      <p>© 2025 Nabati Group. Hak Cipta Dilindungi.</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+      // 1. Mobile Menu Toggle (Tidak Berubah)
+      const hamburger = document.getElementById("hamburger-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      hamburger.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      document.querySelectorAll("#mobile-menu a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+        });
+      });
+
+      // 2. Swiper Initialization (FIX Performa Mobile ULTIMATE)
+      const productSwiper = new Swiper("#product-swiper", {
+        loop: true,
+        speed: 800,
+        grabCursor: true,
+
+        // --- KEY PERFORMANCE SETTINGS ---
+        resistanceRatio: 0, // Hilangkan resistensi/pantulan
+        slidesPerView: "auto", // PENTING: Gunakan auto untuk mengatasi perhitungan lebar yang rumit
+        centeredSlides: true, // Untuk memastikan slide yang terlihat penuh ada di tengah (opsional, tapi membantu auto)
+        nested: true, // Untuk stabilitas di dalam layout kompleks
+        watchSlidesProgress: true,
+        // --- END KEY PERFORMANCE SETTINGS ---
+
+        // Autoplay Settings
+        autoplay: {
+          delay: 2000,
+          disableOnInteraction: false,
+          waitForTransition: false,
+        },
+
+        // Responsive Breakpoints (Disesuaikan untuk mode 'auto')
+        breakpoints: {
+          // Konfigurasi Mobile (layar < 768px)
+          320: {
+            slidesPerView: 1, // 1 card penuh + sedikit card berikutnya
+            spaceBetween: 16,
+            cssMode: true,
+          },
+          // Konfigurasi Tablet/Desktop (layar >= 768px)
+          768: {
+            slidesPerView: 4,
+            spaceBetween: 40,
+            centeredSlides: false,
+            cssMode: true,
+          },
+        },
+
+        // Navigation (Tombol Panah Desktop)
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+      });
+
+      // 3. Menghubungkan Tombol Mobile ke Swiper
+      const btnPrevMob = document.getElementById("btn-prev-mobile");
+      const btnNextMob = document.getElementById("btn-next-mobile");
+
+      if (btnPrevMob) {
+        btnPrevMob.addEventListener("click", () => {
+          productSwiper.autoplay.stop();
+          productSwiper.slidePrev();
+          // Lanjutkan autoplay setelah jeda singkat (agar tidak bentrok)
+          setTimeout(() => productSwiper.autoplay.start(), 1500);
+        });
+      }
+
+      if (btnNextMob) {
+        btnNextMob.addEventListener("click", () => {
+          productSwiper.autoplay.stop();
+          productSwiper.slideNext();
+          // Lanjutkan autoplay setelah jeda singkat
+          setTimeout(() => productSwiper.autoplay.start(), 1500);
+        });
+      }
+    </script>
+  </body>
+</html>
